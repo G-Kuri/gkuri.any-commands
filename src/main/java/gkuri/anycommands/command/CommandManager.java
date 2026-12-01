@@ -661,12 +661,14 @@ public class CommandManager {
 	protected CommandResult executeCommandFromOtherThanSudo(Command c, CommandArgument args, List<CommandEventListener> sudoEventListener) {
 		int subcommands = 0;
 		while (args.getArgs().size() != 0) {
-			if(policy.getExecutePolicy().getAllowSubCommandsCount() <= subcommands++) {
-				return new CommandResult(langSettingFile.getNonNull("tooDeepSubcommands"));
-			}
+			
 			Map<String, Command> subs = c.getSubCommands().getSubCommandsMap();
 			if (subs == null)
 				break;
+			
+			if(policy.getExecutePolicy().getAllowSubCommandsCount() <= subcommands++) {
+				return new CommandResult(langSettingFile.getNonNull("tooDeepSubcommands"));
+			}
 
 			Command sub = subs.get(args.getArgs().get(0).toString());
 			if (sub == null)
