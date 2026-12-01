@@ -665,14 +665,14 @@ public class CommandManager {
 			Map<String, Command> subs = c.getSubCommands().getSubCommandsMap();
 			if (subs == null)
 				break;
-			
-			if(policy.getExecutePolicy().getAllowSubCommandsCount() <= subcommands++) {
-				return new CommandResult(langSettingFile.getNonNull("tooDeepSubcommands"));
-			}
 
 			Command sub = subs.get(args.getArgs().get(0).toString());
 			if (sub == null)
 				break;
+			
+			if(policy.getExecutePolicy().getAllowSubCommandsCount() <= subcommands++) {
+				return new CommandResult(langSettingFile.getNonNull("tooDeepSubcommands"));
+			}
 
 			addComEventListenerReg(sudoEventListener, sub);
 			
